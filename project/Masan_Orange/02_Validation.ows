@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="2016–2025 검증" description="1980–2025 NASA / NOAA / ERA5-Land">
+  <nodes>
+    <node id="0" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="지구 기온 편차 학습" position="(110, 80)" />
+    <node id="1" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="검증 기온차°C" position="(540, 80)" />
+    <node id="2" name="Linear Regression" qualified_name="Orange.widgets.model.owlinearregression.OWLinearRegression" project_name="Orange3" version="" title="기온차°C 회귀" position="(330, 58)" />
+    <node id="4" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="기온차°C 검증" position="(790, 80)" />
+    <node id="10" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="최고 33°C 이상 학습" position="(110, 225)" />
+    <node id="11" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="검증 최고33일" position="(540, 225)" />
+    <node id="12" name="Linear Regression" qualified_name="Orange.widgets.model.owlinearregression.OWLinearRegression" project_name="Orange3" version="" title="최고33일 회귀" position="(330, 203)" />
+    <node id="14" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="최고33일 검증" position="(790, 225)" />
+    <node id="20" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="08시 25°C 이상 학습" position="(110, 370)" />
+    <node id="21" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="검증 08시25일" position="(540, 370)" />
+    <node id="22" name="Linear Regression" qualified_name="Orange.widgets.model.owlinearregression.OWLinearRegression" project_name="Orange3" version="" title="08시25일 회귀" position="(330, 348)" />
+    <node id="24" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="08시25일 검증" position="(790, 370)" />
+    <node id="30" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="18시 30°C 이상 학습" position="(110, 515)" />
+    <node id="31" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="검증 18시30일" position="(540, 515)" />
+    <node id="32" name="Linear Regression" qualified_name="Orange.widgets.model.owlinearregression.OWLinearRegression" project_name="Orange3" version="" title="18시30일 회귀" position="(330, 493)" />
+    <node id="34" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="18시30일 검증" position="(790, 515)" />
+    <node id="40" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="23시 25°C 이상 학습" position="(110, 660)" />
+    <node id="41" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="검증 23시25일" position="(540, 660)" />
+    <node id="42" name="Linear Regression" qualified_name="Orange.widgets.model.owlinearregression.OWLinearRegression" project_name="Orange3" version="" title="23시25일 회귀" position="(330, 638)" />
+    <node id="44" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="23시25일 검증" position="(790, 660)" />
+  </nodes>
+  <links>
+    <link id="0" source_node_id="0" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="1" source_node_id="0" sink_node_id="4" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="2" source_node_id="1" sink_node_id="4" source_channel="Data" sink_channel="Test Data" enabled="true" />
+    <link id="3" source_node_id="2" sink_node_id="4" source_channel="Learner" sink_channel="Learner" enabled="true" />
+    <link id="4" source_node_id="10" sink_node_id="12" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="5" source_node_id="10" sink_node_id="14" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="6" source_node_id="11" sink_node_id="14" source_channel="Data" sink_channel="Test Data" enabled="true" />
+    <link id="7" source_node_id="12" sink_node_id="14" source_channel="Learner" sink_channel="Learner" enabled="true" />
+    <link id="8" source_node_id="20" sink_node_id="22" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="9" source_node_id="20" sink_node_id="24" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="10" source_node_id="21" sink_node_id="24" source_channel="Data" sink_channel="Test Data" enabled="true" />
+    <link id="11" source_node_id="22" sink_node_id="24" source_channel="Learner" sink_channel="Learner" enabled="true" />
+    <link id="12" source_node_id="30" sink_node_id="32" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="13" source_node_id="30" sink_node_id="34" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="14" source_node_id="31" sink_node_id="34" source_channel="Data" sink_channel="Test Data" enabled="true" />
+    <link id="15" source_node_id="32" sink_node_id="34" source_channel="Learner" sink_channel="Learner" enabled="true" />
+    <link id="16" source_node_id="40" sink_node_id="42" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="17" source_node_id="40" sink_node_id="44" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="18" source_node_id="41" sink_node_id="44" source_channel="Data" sink_channel="Test Data" enabled="true" />
+    <link id="19" source_node_id="42" sink_node_id="44" source_channel="Learner" sink_channel="Learner" enabled="true" />
+  </links>
+  <annotations />
+  <node_properties>
+    <properties node_id="0" format="pickle">gASVugAAAAAAAAB9lCiMDHJlY2VudF9wYXRoc5RdlIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFsb2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMEGdsb2JhbF90cmFpbi50YWKUjAZwcmVmaXiUjAdiYXNlZGlylIwHcmVscGF0aJRoCYwFdGl0bGWUjACUjAVzaGVldJRoDowLZmlsZV9mb3JtYXSUTnViYYwGc291cmNllEsAdS4=</properties>
+    <properties node_id="1" format="pickle">gASVuQAAAAAAAAB9lCiMDHJlY2VudF9wYXRoc5RdlIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFsb2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMD2dsb2JhbF90ZXN0LnRhYpSMBnByZWZpeJSMB2Jhc2VkaXKUjAdyZWxwYXRolGgJjAV0aXRsZZSMAJSMBXNoZWV0lGgOjAtmaWxlX2Zvcm1hdJROdWJhjAZzb3VyY2WUSwB1Lg==</properties>
+    <properties node_id="2" format="pickle">gASVMAAAAAAAAAB9lCiMCHJlZ190eXBllEsAjAxsZWFybmVyX25hbWWUjAzquLDsmKjssKjCsEOUdS4=</properties>
+    <properties node_id="4" format="pickle">gASVJAAAAAAAAAB9lCiMCnJlc2FtcGxpbmeUSwWMC19fdmVyc2lvbl9flEsEdS4=</properties>
+    <properties node_id="10" format="pickle">gASVuwAAAAAAAAB9lCiMDHJlY2VudF9wYXRoc5RdlIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFsb2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMEW1heGltdW1fdHJhaW4udGFilIwGcHJlZml4lIwHYmFzZWRpcpSMB3JlbHBhdGiUaAmMBXRpdGxllIwAlIwFc2hlZXSUaA6MC2ZpbGVfZm9ybWF0lE51YmGMBnNvdXJjZZRLAHUu</properties>
+    <properties node_id="11" format="pickle">gASVugAAAAAAAAB9lCiMDHJlY2VudF9wYXRoc5RdlIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFsb2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMEG1heGltdW1fdGVzdC50YWKUjAZwcmVmaXiUjAdiYXNlZGlylIwHcmVscGF0aJRoCYwFdGl0bGWUjACUjAVzaGVldJRoDowLZmlsZV9mb3JtYXSUTnViYYwGc291cmNllEsAdS4=</properties>
+    <properties node_id="12" format="pickle">gASVLwAAAAAAAAB9lCiMCHJlZ190eXBllEsAjAxsZWFybmVyX25hbWWUjAvstZzqs6AzM+ydvJR1Lg==</properties>
+    <properties node_id="14" format="pickle">gASVJAAAAAAAAAB9lCiMCnJlc2FtcGxpbmeUSwWMC19fdmVyc2lvbl9flEsEdS4=</properties>
+    <properties node_id="20" format="pickle">gASVuwAAAAAAAAB9lCiMDHJlY2VudF9wYXRoc5RdlIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFsb2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMEW1vcm5pbmdfdHJhaW4udGFilIwGcHJlZml4lIwHYmFzZWRpcpSMB3JlbHBhdGiUaAmMBXRpdGxllIwAlIwFc2hlZXSUaA6MC2ZpbGVfZm9ybWF0lE51YmGMBnNvdXJjZZRLAHUu</properties>
+    <properties node_id="21" format="pickle">gASVugAAAAAAAAB9lCiMDHJlY2VudF9wYXRoc5RdlIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFsb2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMEG1vcm5pbmdfdGVzdC50YWKUjAZwcmVmaXiUjAdiYXNlZGlylIwHcmVscGF0aJRoCYwFdGl0bGWUjACUjAVzaGVldJRoDowLZmlsZV9mb3JtYXSUTnViYYwGc291cmNllEsAdS4=</properties>
+    <properties node_id="22" format="pickle">gASVLgAAAAAAAAB9lCiMCHJlZ190eXBllEsAjAxsZWFybmVyX25hbWWUjAowOOyLnDI17J28lHUu</properties>
+    <properties node_id="24" format="pickle">gASVJAAAAAAAAAB9lCiMCnJlc2FtcGxpbmeUSwWMC19fdmVyc2lvbl9flEsEdS4=</properties>
+    <properties node_id="30" format="pickle">gASVuwAAAAAAAAB9lCiMDHJlY2VudF9wYXRoc5RdlIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFsb2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMEWV2ZW5pbmdfdHJhaW4udGFilIwGcHJlZml4lIwHYmFzZWRpcpSMB3JlbHBhdGiUaAmMBXRpdGxllIwAlIwFc2hlZXSUaA6MC2ZpbGVfZm9ybWF0lE51YmGMBnNvdXJjZZRLAHUu</properties>
+    <properties node_id="31" format="pickle">gASVugAAAAAAAAB9lCiMDHJlY2VudF9wYXRoc5RdlIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFsb2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMEGV2ZW5pbmdfdGVzdC50YWKUjAZwcmVmaXiUjAdiYXNlZGlylIwHcmVscGF0aJRoCYwFdGl0bGWUjACUjAVzaGVldJRoDowLZmlsZV9mb3JtYXSUTnViYYwGc291cmNllEsAdS4=</properties>
+    <properties node_id="32" format="pickle">gASVLgAAAAAAAAB9lCiMCHJlZ190eXBllEsAjAxsZWFybmVyX25hbWWUjAoxOOyLnDMw7J28lHUu</properties>
+    <properties node_id="34" format="pickle">gASVJAAAAAAAAAB9lCiMCnJlc2FtcGxpbmeUSwWMC19fdmVyc2lvbl9flEsEdS4=</properties>
+    <properties node_id="40" format="pickle">gASVuQAAAAAAAAB9lCiMDHJlY2VudF9wYXRoc5RdlIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFsb2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMD25pZ2h0X3RyYWluLnRhYpSMBnByZWZpeJSMB2Jhc2VkaXKUjAdyZWxwYXRolGgJjAV0aXRsZZSMAJSMBXNoZWV0lGgOjAtmaWxlX2Zvcm1hdJROdWJhjAZzb3VyY2WUSwB1Lg==</properties>
+    <properties node_id="41" format="pickle">gASVuAAAAAAAAAB9lCiMDHJlY2VudF9wYXRoc5RdlIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFsb2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMDm5pZ2h0X3Rlc3QudGFilIwGcHJlZml4lIwHYmFzZWRpcpSMB3JlbHBhdGiUaAmMBXRpdGxllIwAlIwFc2hlZXSUaA6MC2ZpbGVfZm9ybWF0lE51YmGMBnNvdXJjZZRLAHUu</properties>
+    <properties node_id="42" format="pickle">gASVLgAAAAAAAAB9lCiMCHJlZ190eXBllEsAjAxsZWFybmVyX25hbWWUjAoyM+yLnDI17J28lHUu</properties>
+    <properties node_id="44" format="pickle">gASVJAAAAAAAAAB9lCiMCnJlc2FtcGxpbmeUSwWMC19fdmVyc2lvbl9flEsEdS4=</properties>
+  </node_properties>
+  <session_state>
+    <window_groups>
+      <group name="Results" default="true">
+        <window_state node_id="4" />
+      </group>
+    </window_groups>
+  </session_state>
+</scheme>

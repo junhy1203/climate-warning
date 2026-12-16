@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="Climate Warning | SSP" description="IPCC AR6 scenario approximation, 20-year mean, °C above 1850–1900">
+  <nodes>
+    <node id="0" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="학습 2015–2079" position="(130, 175)" />
+    <node id="4" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="검증 2080–2099" position="(130, 425)" />
+    <node id="2" name="Linear Regression" qualified_name="Orange.widgets.model.owlinearregression.OWLinearRegression" project_name="Orange3" version="" title="SSP별 선형회귀" position="(370, 85)" />
+    <node id="3" name="Random Forest" qualified_name="Orange.widgets.model.owrandomforest.OWRandomForest" project_name="Orange3" version="" title="랜덤 포레스트" position="(370, 270)" />
+    <node id="5" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="성능 비교" position="(650, 340)" />
+    <node id="6" name="Predictions" qualified_name="Orange.widgets.evaluate.owpredictions.OWPredictions" project_name="Orange3" version="" title="IPCC 전망과 예측 비교" position="(650, 125)" />
+    <node id="7" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="예측 결과표" position="(890, 125)" />
+  </nodes>
+  <links>
+    <link id="1" source_node_id="0" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+    <link id="2" source_node_id="0" sink_node_id="3" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+    <link id="3" source_node_id="0" sink_node_id="5" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="train_data" />
+    <link id="4" source_node_id="2" sink_node_id="5" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+    <link id="5" source_node_id="3" sink_node_id="5" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+    <link id="6" source_node_id="4" sink_node_id="5" source_channel="Data" sink_channel="Test Data" enabled="true" source_channel_id="data" sink_channel_id="test_data" />
+    <link id="7" source_node_id="4" sink_node_id="6" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+    <link id="8" source_node_id="2" sink_node_id="6" source_channel="Model" sink_channel="Predictors" enabled="true" source_channel_id="model" sink_channel_id="predictors" />
+    <link id="9" source_node_id="3" sink_node_id="6" source_channel="Model" sink_channel="Predictors" enabled="true" source_channel_id="model" sink_channel_id="predictors" />
+    <link id="10" source_node_id="6" sink_node_id="7" source_channel="Predictions" sink_channel="Data" enabled="true" source_channel_id="annotated" sink_channel_id="data" />
+  </links>
+  <annotations />
+  <node_properties>
+    <properties node_id="0" format="pickle">gASVtwAAAAAAAAB9lCiMDHJlY2VudF9wYXRoc5RdlIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFsb2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMDVNTUF90cmFpbi50YWKUjAZwcmVmaXiUjAdiYXNlZGlylIwHcmVscGF0aJRoCYwFdGl0bGWUjACUjAVzaGVldJRoDowLZmlsZV9mb3JtYXSUTnViYYwGc291cmNllEsAdS4=</properties>
+    <properties node_id="4" format="pickle">gASVtgAAAAAAAAB9lCiMDHJlY2VudF9wYXRoc5RdlIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFsb2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMDFNTUF90ZXN0LnRhYpSMBnByZWZpeJSMB2Jhc2VkaXKUjAdyZWxwYXRolGgJjAV0aXRsZZSMAJSMBXNoZWV0lGgOjAtmaWxlX2Zvcm1hdJROdWJhjAZzb3VyY2WUSwB1Lg==</properties>
+    <properties node_id="2" format="pickle">gASVLgAAAAAAAAB9lCiMCHJlZ190eXBllEsAjAxsZWFybmVyX25hbWWUjApTU1AgTGluZWFylHUu</properties>
+    <properties node_id="3" format="pickle">gASVSQAAAAAAAAB9lCiMDG5fZXN0aW1hdG9yc5RLZIwQdXNlX3JhbmRvbV9zdGF0ZZSIjAxsZWFybmVyX25hbWWUjA1SYW5kb20gRm9yZXN0lHUu</properties>
+    <properties node_id="5" format="pickle">gASVJAAAAAAAAAB9lCiMCnJlc2FtcGxpbmeUSwWMC19fdmVyc2lvbl9flEsEdS4=</properties>
+    <properties node_id="6" format="pickle">gAR9lC4=</properties>
+    <properties node_id="7" format="pickle">gAR9lC4=</properties>
+  </node_properties>
+  <session_state>
+    <window_groups>
+      <group name="Results" default="true">
+        <window_state node_id="5" />
+      </group>
+    </window_groups>
+  </session_state>
+</scheme>

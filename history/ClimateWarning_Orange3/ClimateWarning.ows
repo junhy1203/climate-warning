@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="Climate Warning | IPCC Climate Risk" description="IPCC SSP climate projections as ML surrogate + warming-threshold crossing + NOAA CO2 trend. Files in data/ are relative to this workflow folder.">
+  <nodes>
+    <node id="0" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="01  Train · 2015–2079" position="(75.0, 205.0)" />
+    <node id="1" name="Select Columns" qualified_name="Orange.widgets.data.owselectcolumns.OWSelectAttributes" project_name="Orange3" version="" title="02  Features / Target" position="(265.0, 205.0)" />
+    <node id="2" name="Linear Regression" qualified_name="Orange.widgets.model.owlinearregression.OWLinearRegression" project_name="Orange3" version="" title="03  Linear Regression" position="(455.0, 135.0)" />
+    <node id="3" name="Random Forest" qualified_name="Orange.widgets.model.owrandomforest.OWRandomForest" project_name="Orange3" version="" title="04  Random Forest" position="(455.0, 285.0)" />
+    <node id="4" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="05  Test · 2080–2099" position="(75.0, 395.0)" />
+    <node id="5" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="06  Test &amp; Score" position="(660.0, 220.0)" />
+    <node id="6" name="Predictions" qualified_name="Orange.widgets.evaluate.owpredictions.OWPredictions" project_name="Orange3" version="" title="07  Predictions" position="(865.0, 340.0)" />
+    <node id="7" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="08  Prediction Table" position="(1065.0, 290.0)" />
+    <node id="8" name="Save Data" qualified_name="Orange.widgets.data.owsave.OWSave" project_name="Orange3" version="" title="09  Export Predictions" position="(1065.0, 400.0)" />
+    <node id="9" name="Save Model" qualified_name="Orange.widgets.model.owsavemodel.OWSaveModel" project_name="Orange3" version="" title="10  Export Model" position="(865.0, 105.0)" />
+    <node id="10" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="11  IPCC SSP (340 rows)" position="(90.0, 700.0)" />
+    <node id="11" name="Python Script" qualified_name="Orange.widgets.data.owpythonscript.OWPythonScript" project_name="Orange3" version="" title="12  Find First Crossing" position="(355.0, 700.0)" />
+    <node id="12" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="13  Threshold Table" position="(610.0, 700.0)" />
+    <node id="13" name="Save Data" qualified_name="Orange.widgets.data.owsave.OWSave" project_name="Orange3" version="" title="14  Export Thresholds" position="(860.0, 700.0)" />
+    <node id="14" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="15  NOAA CO₂ (1979–2025)" position="(95.0, 960.0)" />
+    <node id="15" name="Scatter Plot" qualified_name="Orange.widgets.visualize.owscatterplot.OWScatterPlot" project_name="Orange3" version="" title="16  CO₂ trend (X=Year)" position="(380.0, 960.0)" />
+    <node id="16" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="17  CO₂ raw records" position="(675.0, 960.0)" />
+    <node id="17" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="18  IPCC historical (1950–2014)" position="(95.0, 1190.0)" />
+    <node id="18" name="Scatter Plot" qualified_name="Orange.widgets.visualize.owscatterplot.OWScatterPlot" project_name="Orange3" version="" title="19  Historical trend" position="(380.0, 1190.0)" />
+    <node id="19" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="20  Historical records" position="(675.0, 1190.0)" />
+  </nodes>
+  <links>
+    <link id="0" source_node_id="0" sink_node_id="1" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+    <link id="1" source_node_id="1" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+    <link id="2" source_node_id="1" sink_node_id="3" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+    <link id="3" source_node_id="1" sink_node_id="5" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="train_data" />
+    <link id="4" source_node_id="2" sink_node_id="5" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+    <link id="5" source_node_id="3" sink_node_id="5" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+    <link id="6" source_node_id="4" sink_node_id="5" source_channel="Data" sink_channel="Test Data" enabled="true" source_channel_id="data" sink_channel_id="test_data" />
+    <link id="7" source_node_id="4" sink_node_id="6" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+    <link id="8" source_node_id="2" sink_node_id="6" source_channel="Model" sink_channel="Predictors" enabled="true" source_channel_id="model" sink_channel_id="predictors" />
+    <link id="9" source_node_id="3" sink_node_id="6" source_channel="Model" sink_channel="Predictors" enabled="true" source_channel_id="model" sink_channel_id="predictors" />
+    <link id="10" source_node_id="6" sink_node_id="7" source_channel="Predictions" sink_channel="Data" enabled="true" source_channel_id="annotated" sink_channel_id="data" />
+    <link id="11" source_node_id="6" sink_node_id="8" source_channel="Predictions" sink_channel="Data" enabled="true" source_channel_id="annotated" sink_channel_id="data" />
+    <link id="12" source_node_id="2" sink_node_id="9" source_channel="Model" sink_channel="Model" enabled="true" source_channel_id="model" sink_channel_id="model" />
+    <link id="13" source_node_id="10" sink_node_id="11" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+    <link id="14" source_node_id="11" sink_node_id="12" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+    <link id="15" source_node_id="11" sink_node_id="13" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+    <link id="16" source_node_id="14" sink_node_id="15" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+    <link id="17" source_node_id="14" sink_node_id="16" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+    <link id="18" source_node_id="17" sink_node_id="18" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+    <link id="19" source_node_id="17" sink_node_id="19" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+  </links>
+  <annotations>
+    <text id="1" type="text/plain" rect="(30.0, 15.0, 1000.0, 50.0)" font-family="Sans Serif" font-size="21">CLIMATE WARNING   |   ORANGE3 · IPCC AR6 + NOAA</text>
+    <text id="2" type="text/plain" rect="(30.0, 70.0, 1050.0, 50.0)" font-family="Sans Serif" font-size="15">A · AI LEARNING AND EVALUATION  |  Train 2015–2079 → holdout validation 2080–2099</text>
+    <text id="3" type="text/plain" rect="(30.0, 545.0, 1120.0, 67.0)" font-family="Sans Serif" font-size="13">Target: Temperature_Mean (°C, 20-year mean vs 1850–1900). Input: Year + Scenario.
+P05/P95 = metadata only (no data leakage). RF is poor at extrapolation.</text>
+    <text id="4" type="text/plain" rect="(30.0, 605.0, 1030.0, 65.0)" font-family="Sans Serif" font-size="15">B · FIRST CLIMATE WARNING YEAR  |  Direct threshold lookup from IPCC SSP scenario projections</text>
+    <text id="5" type="text/plain" rect="(30.0, 805.0, 1100.0, 70.0)" font-family="Sans Serif" font-size="13">Double-click Python Script to inspect or edit +1.5 / +2 / +2.5 / +3 °C thresholds.
+The resulting year refers to a 20-year average, not a fixed catastrophe date.</text>
+    <text id="6" type="text/plain" rect="(30.0, 875.0, 1150.0, 58.0)" font-family="Sans Serif" font-size="15">C · NOAA OBSERVED CO₂  |  Separate observational time trend (not projected CO₂)</text>
+    <text id="7" type="text/plain" rect="(30.0, 1100.0, 1150.0, 58.0)" font-family="Sans Serif" font-size="15">D · IPCC HISTORICAL CLIMATE-MODEL SERIES  |  Separate background analysis</text>
+    <text id="8" type="text/plain" rect="(30.0, 1300.0, 1170.0, 65.0)" font-family="Sans Serif" font-size="13">All File inputs point to the neighboring data/ folder. Keep ZIP folder structure after extraction.
+IMPORTANT: this is a workflow; model .pkcls is only created after Orange3 trains and you click Save Model.</text>
+  </annotations>
+  <thumbnail />
+  <node_properties>
+    <properties node_id="0" format="pickle">gASVJgEAAAAAAAB9lCiMC2FjdGl2ZV9wYXRolIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFs
+b2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMLy9tbnQvZGF0YS9DbGltYXRlV2Fy
+bmluZ19PcmFuZ2UzL2RhdGEvdHJhaW4udGFilIwGcHJlZml4lIwHYmFzZWRpcpSMB3JlbHBhdGiU
+jA5kYXRhL3RyYWluLnRhYpSMBXRpdGxllIwJdHJhaW4udGFilIwFc2hlZXSUjACUjAtmaWxlX2Zv
+cm1hdJROdWKMBnNvdXJjZZRLAIwLcmVjZW50X3VybHOUXZSMC3NoZWV0X25hbWVzlH2UjAN1cmyU
+aBCMC19fdmVyc2lvbl9flEsCdS4=</properties>
+    <properties node_id="2" format="pickle">gASVIwAAAAAAAAB9lCiMDWZpdF9pbnRlcmNlcHSUiIwIcmVnX3R5cGWUSwB1Lg==</properties>
+    <properties node_id="3" format="pickle">gASVWQAAAAAAAAB9lCiMDG5fZXN0aW1hdG9yc5RLZIwQdXNlX3JhbmRvbV9zdGF0ZZSIjBFtaW5f
+c2FtcGxlc19zcGxpdJRLBYwVdXNlX21pbl9zYW1wbGVzX3NwbGl0lIl1Lg==</properties>
+    <properties node_id="4" format="pickle">gASVIwEAAAAAAAB9lCiMC2FjdGl2ZV9wYXRolIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFs
+b2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMLi9tbnQvZGF0YS9DbGltYXRlV2Fy
+bmluZ19PcmFuZ2UzL2RhdGEvdGVzdC50YWKUjAZwcmVmaXiUjAdiYXNlZGlylIwHcmVscGF0aJSM
+DWRhdGEvdGVzdC50YWKUjAV0aXRsZZSMCHRlc3QudGFilIwFc2hlZXSUjACUjAtmaWxlX2Zvcm1h
+dJROdWKMBnNvdXJjZZRLAIwLcmVjZW50X3VybHOUXZSMC3NoZWV0X25hbWVzlH2UjAN1cmyUaBCM
+C19fdmVyc2lvbl9flEsCdS4=</properties>
+    <properties node_id="5" format="pickle">gASVJAAAAAAAAAB9lCiMCnJlc2FtcGxpbmeUSwWMC19fdmVyc2lvbl9flEsEdS4=</properties>
+    <properties node_id="10" format="pickle">gASVKQEAAAAAAAB9lCiMC2FjdGl2ZV9wYXRolIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFs
+b2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMMC9tbnQvZGF0YS9DbGltYXRlV2Fy
+bmluZ19PcmFuZ2UzL2RhdGEvZnV0dXJlLnRhYpSMBnByZWZpeJSMB2Jhc2VkaXKUjAdyZWxwYXRo
+lIwPZGF0YS9mdXR1cmUudGFilIwFdGl0bGWUjApmdXR1cmUudGFilIwFc2hlZXSUjACUjAtmaWxl
+X2Zvcm1hdJROdWKMBnNvdXJjZZRLAIwLcmVjZW50X3VybHOUXZSMC3NoZWV0X25hbWVzlH2UjAN1
+cmyUaBCMC19fdmVyc2lvbl9flEsCdS4=</properties>
+    <properties node_id="11" format="pickle">gASVqAYAAAAAAAB9lCiMDXNjcmlwdExpYnJhcnmUXZR9lCiMBG5hbWWUjBdJUENDIHdhcm1pbmcg
+dGhyZXNob2xkc5SMBnNjcmlwdJRYGgYAACMgQ2xpbWF0ZSBXYXJuaW5nOiBmaXJzdCAyMC15ZWFy
+LWF2ZXJhZ2UgdGhyZXNob2xkIGNyb3NzaW5nIGJ5IFNTUAojIElucHV0OiBGdXR1cmUgSVBDQyBz
+Y2VuYXJpbyB0YWJsZSAoWWVhciwgU2NlbmFyaW8sIFRlbXBlcmF0dXJlX01lYW4pCiMgT3V0cHV0
+OiBPcmFuZ2UgRGF0YSBUYWJsZSAoMTYgcm93czogNCBTU1AgeCA0IHRocmVzaG9sZHMpCmltcG9y
+dCBPcmFuZ2UKaW1wb3J0IG51bXB5IGFzIG5wCgppZiBpbl9kYXRhIGlzIE5vbmUgb3IgbGVuKGlu
+X2RhdGEpID09IDA6CiAgICBvdXRfZGF0YSA9IE5vbmUKZWxzZToKICAgIHllYXJzID0gaW5fZGF0
+YS5nZXRfY29sdW1uKCdZZWFyJykKICAgIHRlbXBzID0gaW5fZGF0YS5nZXRfY29sdW1uKCdUZW1w
+ZXJhdHVyZV9NZWFuJykKICAgIHZhciA9IGluX2RhdGEuZG9tYWluWydTY2VuYXJpbyddCiAgICB2
+YWx1ZXMgPSBpbl9kYXRhLmdldF9jb2x1bW4odmFyKQogICAgaWYgdmFyLmlzX2Rpc2NyZXRlOgog
+ICAgICAgIHNjZW5hcmlvcyA9IFt2YXIudmFsdWVzW2ludCh2KV0gaWYgbm90IG5wLmlzbmFuKHYp
+IGVsc2UgJycgZm9yIHYgaW4gdmFsdWVzXQogICAgZWxzZToKICAgICAgICBzY2VuYXJpb3MgPSBb
+c3RyKHYpIGZvciB2IGluIHZhbHVlc10KCiAgICB0aHJlc2hvbGRzID0gWzEuNSwgMi4wLCAyLjUs
+IDMuMF0KICAgIHJvd3MsIGxhYmVscyA9IFtdLCBbXQogICAgZm9yIHNjZW5hcmlvIGluIHNvcnRl
+ZChzZXQoc2NlbmFyaW9zKSk6CiAgICAgICAgaWYgbm90IHNjZW5hcmlvOgogICAgICAgICAgICBj
+b250aW51ZQogICAgICAgIGZvciBsaW1pdCBpbiB0aHJlc2hvbGRzOgogICAgICAgICAgICBjcm9z
+c2luZyA9IFtpbnQoeSkgZm9yIHksdCxzIGluIHppcCh5ZWFycywgdGVtcHMsIHNjZW5hcmlvcykK
+ICAgICAgICAgICAgICAgICAgICAgICAgaWYgcyA9PSBzY2VuYXJpbyBhbmQgbnAuaXNmaW5pdGUo
+dCkgYW5kIHQgPj0gbGltaXRdCiAgICAgICAgICAgIHllYXIgPSBtaW4oY3Jvc3NpbmcpIGlmIGNy
+b3NzaW5nIGVsc2UgbnAubmFuCiAgICAgICAgICAgIHJvd3MuYXBwZW5kKFtmbG9hdChsaW1pdCks
+IHllYXJdKQogICAgICAgICAgICBsYWJlbHMuYXBwZW5kKFtzY2VuYXJpbywgJ+uPhOuLrCcgaWYg
+Y3Jvc3NpbmcgZWxzZSAnMjA5OeuFhOq5jOyngCDrr7jrj4Tri6wnXSkKCiAgICBkb21haW4gPSBP
+cmFuZ2UuZGF0YS5Eb21haW4oCiAgICAgICAgW09yYW5nZS5kYXRhLkNvbnRpbnVvdXNWYXJpYWJs
+ZSgnVGhyZXNob2xkX0MnKSwKICAgICAgICAgT3JhbmdlLmRhdGEuQ29udGludW91c1ZhcmlhYmxl
+KCdGaXJzdF9ZZWFyJyldLAogICAgICAgIG1ldGFzPVtPcmFuZ2UuZGF0YS5TdHJpbmdWYXJpYWJs
+ZSgnU2NlbmFyaW8nKSwKICAgICAgICAgICAgICAgT3JhbmdlLmRhdGEuU3RyaW5nVmFyaWFibGUo
+J1N0YXR1cycpXSkKICAgIG91dF9kYXRhID0gT3JhbmdlLmRhdGEuVGFibGUuZnJvbV9udW1weSgK
+ICAgICAgICBkb21haW4sCiAgICAgICAgWD1ucC5hc2FycmF5KHJvd3MsIGR0eXBlPWZsb2F0KSwK
+ICAgICAgICBtZXRhcz1ucC5hc2FycmF5KGxhYmVscywgZHR5cGU9b2JqZWN0KSkKlIwIZmlsZW5h
+bWWUTnVhjBJjdXJyZW50U2NyaXB0SW5kZXiUSwCMCnNjcmlwdFRleHSUaAeMC19fdmVyc2lvbl9f
+lEsCdS4=</properties>
+    <properties node_id="14" format="pickle">gASVIAEAAAAAAAB9lCiMC2FjdGl2ZV9wYXRolIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFs
+b2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMLS9tbnQvZGF0YS9DbGltYXRlV2Fy
+bmluZ19PcmFuZ2UzL2RhdGEvY28yLmNzdpSMBnByZWZpeJSMB2Jhc2VkaXKUjAdyZWxwYXRolIwM
+ZGF0YS9jbzIuY3N2lIwFdGl0bGWUjAdjbzIuY3N2lIwFc2hlZXSUjACUjAtmaWxlX2Zvcm1hdJRO
+dWKMBnNvdXJjZZRLAIwLcmVjZW50X3VybHOUXZSMC3NoZWV0X25hbWVzlH2UjAN1cmyUaBCMC19f
+dmVyc2lvbl9flEsCdS4=</properties>
+    <properties node_id="17" format="pickle">gASVNQEAAAAAAAB9lCiMC2FjdGl2ZV9wYXRolIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFs
+b2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMNC9tbnQvZGF0YS9DbGltYXRlV2Fy
+bmluZ19PcmFuZ2UzL2RhdGEvaGlzdG9yaWNhbC5jc3aUjAZwcmVmaXiUjAdiYXNlZGlylIwHcmVs
+cGF0aJSME2RhdGEvaGlzdG9yaWNhbC5jc3aUjAV0aXRsZZSMDmhpc3RvcmljYWwuY3N2lIwFc2hl
+ZXSUjACUjAtmaWxlX2Zvcm1hdJROdWKMBnNvdXJjZZRLAIwLcmVjZW50X3VybHOUXZSMC3NoZWV0
+X25hbWVzlH2UjAN1cmyUaBCMC19fdmVyc2lvbl9flEsCdS4=</properties>
+  </node_properties>
+  <session_state>
+    <window_groups />
+  </session_state>
+</scheme>

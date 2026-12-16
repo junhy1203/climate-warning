@@ -1,0 +1,271 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Climate Warning · 기후 시뮬레이터</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth}body{margin:0;background:#07131c;color:#f7fbff;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all;--accent:#ff9867;--ice:#8de5ec;--line:#ffffff30;--muted:#c4d1da}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:none;transition:background .18s,transform .18s}button:hover{background:#ffffff1c}button:active{transform:scale(.98)}:focus-visible{outline:3px solid #9aefff;outline-offset:4px}a{color:var(--ice)}svg{vertical-align:middle}
+.hero{isolation:isolate;position:relative;min-height:min(850px,94svh);display:flex;flex-direction:column}
+.wrap{width:min(89%,1380px);margin:auto}header,.flex,.brand,.pill,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:25px 0;position:relative;z-index:1}header.wrap{margin-block:0}.brand{font-size:22px;font-weight:700;letter-spacing:-1px}.brand svg{color:#ff996a}.pill{border:1px solid var(--line);border-radius:40px;font-size:14px;padding:11px 17px;background:#0d1b2980}.pill span{font:italic bold 16px Georgia;border:1px solid;border-radius:50%;width:19px;height:19px;text-align:center}
+#mini:before{content:"";position:absolute;z-index:-1;pointer-events:none}
+main{display:grid;grid-template-columns:1fr minmax(355px,390px);align-items:center;gap:5%;padding:35px 0 72px}
+.copy{max-width:490px;text-shadow:0 2px 20px #08142570}
+.kicker{font:bold 12px Arial;letter-spacing:2px;color:#ffb68f;display:flex;align-items:center;gap:10px}.kicker:before{content:'';height:2px;width:28px;background:currentColor}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,2.8vw,44px);letter-spacing:-.07em;margin:21px 0 4px;line-height:1.32}
+.big{font:500 clamp(84px,8.7vw,138px)/1.08 Arial;letter-spacing:-.08em;color:#fff;margin:1px 0 12px}.big small{font-size:.52em;vertical-align:top;display:inline-block;margin:8px 0 0 8px;letter-spacing:-.065em;color:#ffab7d}
+.ref{color:#edf3f5;font-size:15px}.summary{font-size:17px;line-height:1.75;margin:26px 0 19px;max-width:385px}.summary strong{color:#ffbd97}.down{border-bottom:1px solid #ffffff60;padding:8px 0;font-size:14px;font-weight:bold}
+dialog{background:linear-gradient(125deg,#132332db,#081421d9);border:1px solid #ffffff38;border-radius:26px;box-shadow:0 22px 65px #02081244;backdrop-filter:blur(23px);-webkit-backdrop-filter:blur(23px);padding:26px 28px}
+
+h2{font-size:22px;letter-spacing:-.06em}.reset{font-size:13px;color:var(--muted);padding:8px 5px;border-radius:8px}
+
+.field{margin:15px 0 7px}.field label{font-size:14px;font-weight:600}output{color:#ffb08a;font:bold 17px Arial;letter-spacing:-.03em}.rail{position:relative;height:32px;margin:1px 0}
+.rail input[type=range]{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1}
+.rail input:focus-visible+.track{outline:2px solid var(--ice);outline-offset:9px}
+.track{position:absolute;left:8px;right:8px;top:calc(50% - 2px);height:4px;border-radius:10px;background:linear-gradient(to right,var(--accent) var(--pct),#ffffff35 var(--pct));pointer-events:none}
+.track:before{content:'';position:absolute;left:var(--progress);top:50%;width:9px;height:9px;transform:translate(-50%,-50%);border-radius:50%;background:#90f3ff;box-shadow:0 0 0 1.5px #0b3145,0 0 8px #68e6ff99}
+.track:after{content:'';position:absolute;background:white;box-shadow:0 2px 7px #0006;left:var(--pct);top:50%;transform:translate(-50%,-50%);width:17px;height:17px;border-radius:50%}
+.rail input:disabled+.track,#save:disabled{opacity:.5}
+.rail input:active+.track:after{box-shadow:0 0 0 6px #ffffff25}
+.ends,.note{font-size:12px;color:var(--muted);line-height:1.55}.ends{margin-top:-2px}
+details{border-top:1px solid var(--line);margin-top:18px}summary{cursor:pointer;font-size:14px;list-style:none;padding:16px 0}summary:after{content:'＋';float:right}details[open] summary:after{content:'－'}summary::-webkit-details-marker{display:none}details .field{margin-top:6px}select{padding:6px 9px;background:#142735;border-radius:9px;border:1px solid var(--line);font-size:14px}.cta{width:100%;background:#ff9a6a;color:#25150d;border-radius:15px;height:53px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:15px;margin-top:7px;font-size:16px}.cta:hover{background:#ffb38c}.cta b{font-size:22px;font-weight:400}.status{margin-top:11px;text-align:center}
+section.wrap{padding:38px 0 35px;max-width:1250px}.cap{color:var(--accent);font-weight:bold;font-size:13px;margin-bottom:11px}.chartTitle{font-size:clamp(23px,2.4vw,35px)}.legend{display:flex;gap:20px;font-size:13px;color:#deebf1;flex-wrap:wrap}.legend span:before{display:inline-block;content:'';width:20px;border-top:3px solid var(--ice);vertical-align:middle;margin-right:7px}.legend span:nth-child(2):before{border-top:2px dashed #bbc6d3}.legend span:last-child:before{border-color:var(--accent)}
+#plot{width:100%;margin-top:22px;display:block;touch-action:pan-y}#readout{color:#cfe8f1;min-height:33px;font-size:14px;text-align:center;line-height:1.6}.explain{display:grid;grid-template-columns:1fr 1fr;gap:45px;padding:34px 0;margin:24px 0 0;border-block:1px solid var(--line)}h3{font-size:19px;margin-bottom:12px}.explain p,dialog p{font-size:15px;line-height:1.8;color:#c9d6de}.links{margin-top:24px}.links .note{max-width:70%}
+dialog{width:min(92%,560px);max-height:90svh;color:white;background:#102230f5;padding:30px}dialog::backdrop{background:#01081087}dialog .close{border-radius:50%;width:38px;height:38px;background:#ffffff17;font-size:22px;flex-shrink:0}dialog h3{margin-top:22px}dialog p{margin:10px 0 14px}dialog strong{color:#ffb389}.resultNum{font:normal 60px Arial;color:var(--accent);letter-spacing:-.065em;margin:14px 0 4px}.sources{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}dialog .note{margin:17px 0;font-size:13px}
+@media(max-width:870px){.wrap{width:91%}main{gap:3%;grid-template-columns:1fr 346px}.panel{padding:21px}.summary{font-size:15px}.big{font-size:78px}.chartHead{align-items:flex-start;flex-direction:column}}
+@media(max-width:740px){.hero{background-size:100% 645px,100% 645px,auto 645px;background-position:center top,center top,53% top;background-repeat:no-repeat;overflow:clip}.wrap{width:90%}header{padding:18px 0}.brand{font-size:18px;gap:7px}.brand svg{width:28px}.pill{padding:9px 12px;font-size:13px;gap:7px}main{display:block;padding:0 0 2px}.copy{margin:48px 0 32px}.big{font-size:80px}.summary{font-size:15px;margin:18px 0 10px;max-width:315px}.panel{padding:21px}.kicker{font-size:10px}h1{margin-top:16px}.explain{grid-template-columns:1fr;gap:25px}.links{flex-direction:column;align-items:flex-start}.links .note{max-width:100%}.legend{gap:13px;font-size:12px}dialog{padding:22px}.field{margin-top:18px}.ref{font-size:13px}.down{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.hero{overflow:clip}
+@font-face{font-family:Pretendard;src:url(data:font/woff2;base64,FONTDATA) format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+body{font-weight:400;letter-spacing:-.015em}
+h1,h2,h3,.brand,.cta{font-weight:750;letter-spacing:-.04em}
+.big,.big small,.resultNum,.kicker,output{font-family:Pretendard,sans-serif}
+.big,.resultNum{font-weight:700;letter-spacing:-.065em}.big small{font-weight:600}
+.kicker,output,strong{font-weight:700}
+.field label,.pill,summary{font-weight:600}
+.summary,.ref,.note,dialog p,.explain p{font-weight:400}
+.summary,dialog p,.explain p{font-size:16px;line-height:1.7}.note,.ends{font-size:13px}
+@media(max-width:740px){.summary,dialog p,.explain p{font-size:15px}.big{font-size:clamp(62px,20vw,82px)}}
+.panel{padding:16px 10px;text-shadow:0 1px 6px #03101d99}
+
+
+
+
+
+.field{margin-top:22px}input:disabled{opacity:.55;cursor:default}
+.status{margin:6px 0 0;text-align:left;min-height:42px;color:#e4eef4}
+#reason{margin:14px auto 0;text-align:center;color:var(--muted);font-size:14px;line-height:1.7}
+.summary{min-height:5.1em}
+#when,#temp,#miniYear,#miniTemp{font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;vertical-align:baseline;line-height:1.08}
+.wheel{display:inline-block;position:relative;height:1.08em;width:.59em;overflow:hidden;vertical-align:top;letter-spacing:0;text-align:center;mask-image:linear-gradient(transparent,#000 13%,#000 87%,transparent)}
+.wheel i{display:block;position:absolute;inset:0;font-style:normal;line-height:1.08;text-shadow:none}
+#temp,.big{letter-spacing:-.04em}
+#mini{display:none}
+#when,#miniYear{vertical-align:middle;margin-top:-.08em}
+.explain a{white-space:nowrap}
+@media(max-width:740px){
+.panel{padding:10px 4px}
+#mini.visible{display:block;position:fixed;top:0;left:0;right:0;padding:14px 0 25px;text-align:center;font-size:22px;font-weight:700;z-index:4;pointer-events:none}
+#mini:before{inset:0;background:#07131ce3;mask-image:linear-gradient(#000 56%,transparent);-webkit-mask-image:linear-gradient(#000 56%,transparent)}
+#miniTemp{color:#ffae80}.summary{min-height:5.1em}.copy{margin-bottom:23px}
+}
+.summary{min-height:1.7em;margin:17px 0 10px}
+#play{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;color:#ffb086;background:#ffffff14;border-radius:50%;width:38px;height:38px;margin-left:10px;border:1px solid #ffffff40}
+#play:hover,#play[aria-pressed=true]{background:#ffab78;color:#15212c}
+.field .flex>span{display:inline-flex;align-items:center}
+#yearOut{font-variant-numeric:tabular-nums}
+.field label{font-size:15px}.field{margin:22px 0}
+
+@media(max-width:740px){.copy{margin-top:88px}.field label{font-size:14px}}
+.links .note{flex:1;text-align:center}.links .pill{white-space:nowrap}
+@media(max-width:740px){.links{flex-direction:row;flex-wrap:wrap}.links .note{order:3;flex-basis:100%;max-width:100%;text-align:left}.copy{margin-top:110px}}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes reveal{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes shade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+.copy{animation:enter .58s cubic-bezier(.22,.8,.28,1) backwards}
+.panel{animation:enter .58s .12s cubic-bezier(.22,.8,.28,1) backwards}
+dialog[open]{animation:reveal .31s cubic-bezier(.22,.8,.28,1)}
+dialog[open]::backdrop{animation:shade .24s ease}
+dialog[open].closing{animation:reveal .18s ease-in reverse both}
+dialog[open].closing::backdrop{animation:shade .18s ease-in reverse both}
+}
+#extra{display:flow-root}
+#yearOut{display:inline-block;min-width:52px;text-align:right}
+@media(max-width:450px){.field label{font-size:13px}.field output{font-size:15px}.field .flex{gap:5px}}
+#insights{font-size:clamp(20px,1.75vw,28px);font-weight:550;letter-spacing:-.032em;line-height:1.58;margin:26px 0 16px}
+#insights strong{display:inline-block;color:#ffab75;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#difference,.days{display:inline-flex;line-height:1.08;vertical-align:middle;margin-top:-.09em}
+#arrival{position:relative}#insights>div{white-space:nowrap}#insights #direction{display:inline-block}
+#insights .wheel{width:.61em}
+@media(max-width:740px){#insights{font-size:clamp(17px,5.25vw,21px);margin:18px 0 11px}.copy{margin-top:77px}}
+.distance{font-size:clamp(19px,1.7vw,26px);font-weight:700;color:#ffab75;line-height:1.2;font-variant-numeric:tabular-nums}
+#distance{display:inline-block}
+.copy h1{margin:4px 0 12px}
+.copy .ref{margin-bottom:4px}
+.copy .big{margin:0}
+.copy #insights{margin-top:14px}
+
+
+
+@media(max-width:740px){.copy{margin:50px 0 20px}.copy h1{margin:3px 0 9px}.copy #insights{margin-top:12px}}
+#reset{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;padding:0;color:white}
+
+
+
+
+
+
+
+
+
+main{padding:32px 0}
+@media(max-width:740px){main{padding:0}.copy{margin:30px 0 15px}}
+.hero{min-height:0}
+main.wrap{padding:clamp(16px,3.5vh,44px) 0 0;margin-block:0;align-items:start}
+.copy h1{font-size:clamp(28px,2.6vw,40px);margin:2px 0 6px}
+.copy .big{font-size:clamp(76px,min(8vw,12.2vh),126px)}
+.copy .ref{margin:0}
+.copy #insights{margin:9px 0;line-height:1.42;font-size:clamp(19px,1.65vw,25px)}
+
+
+
+
+.panel{padding:0 10px;margin-top:clamp(10px,4vh,55px)}
+#results{padding:16px 0 8px;margin-block:0;position:relative;max-width:1380px}
+
+.chartTitle{font-size:23px}.cap{margin-bottom:5px}
+#plot{margin-top:5px}#readout{min-height:23px}
+.notes.wrap{max-width:1380px;padding-top:0}.explain{margin-top:6px;padding:22px 0}
+#distance{display:inline-flex;vertical-align:middle;margin-top:-.09em}
+#distance.single .wheel:first-child{display:none}
+#distance.zero{display:none}
+@media(min-width:741px) and (max-height:780px){
+main.wrap{padding-top:15px}.copy .big{font-size:78px}.copy h1{font-size:29px}.distance{font-size:18px}
+.copy #insights{font-size:20px}
+}
+@media(max-width:740px){
+.hero{background-size:100% 665px,100% 665px,auto 665px}
+main.wrap{padding-top:20px}.copy{margin:0}.panel{margin:10px 0 0;padding:0}
+.field{margin:8px 0}.rail{height:28px}
+.copy .big{font-size:clamp(60px,18vw,78px)}
+.copy #insights{font-size:18px}.chartHead{gap:6px}#results{padding-top:8px}
+}
+@media(max-width:740px){.copy{z-index:1}}
+
+@media(max-width:980px){}
+@media(max-width:380px){}
+.days.short .wheel:first-child,.days.single .wheel:nth-child(2){display:none}
+@media(max-width:390px){.copy #insights{font-size:clamp(14px,4.4vw,17px)}}
+@media(max-width:370px){.copy #insights{font-size:16px}}
+.explain{border:0;padding:30px 0 12px;gap:4vw}
+.explain article{display:flex;align-items:flex-start;gap:20px;font-size:16px;line-height:1.7}
+.explain article svg{width:5.1em;height:5.1em;flex:none}
+.explain h3{line-height:1.35;margin:0 0 6px;font-size:20px}
+.explain p{font-size:inherit;line-height:inherit;word-break:keep-all;text-wrap:pretty}
+@media(max-width:980px){.explain{grid-template-columns:1fr;gap:25px}.explain article{font-size:15px;gap:14px}}
+@media(max-width:460px){.explain article{font-size:14px;gap:10px}.explain h3{font-size:17px}.explain article svg{width:4.6em;height:5.1em}}
+.explain{row-gap:32px}.explain article{min-width:0}
+:root{--credit-height:28px;scroll-padding-top:var(--credit-height)}
+#credit{position:fixed;inset:0 0 auto;z-index:10;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;font-size:12px;line-height:16px;text-align:center;color:#d5e0e7;background:#07131cbd;text-wrap:balance}
+.hero{padding-top:var(--credit-height)}
+#mini.visible{top:var(--credit-height)}
+@media(max-width:450px){#credit{font-size:11px}}
+REPORT_CSS
+
+#landscape{position:absolute;inset:0;overflow:hidden;z-index:-2;pointer-events:none;container-type:size;isolation:isolate}
+#polar,#birds,#landscape:after{position:absolute;inset:0;width:100%;height:100%;display:block}
+#visuals{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+#visuals h3{font-size:15px;margin-bottom:6px}#visuals p{font-size:12px;color:var(--muted);margin-bottom:10px}
+#landscape:after{content:"";background:linear-gradient(0deg,#07131c,rgba(5,20,35,.82) 25%,transparent 50%),linear-gradient(90deg,#06121e70,transparent 52%)}
+#plot{outline:none;-webkit-tap-highlight-color:transparent;user-select:none}
+#plot:focus{outline:none}
+#plot:focus-visible:not(.pointerFocus){outline:2px solid var(--ice);outline-offset:2px;border-radius:8px}
+@media(max-width:740px){#landscape{height:665px}}
+.modes{display:flex;margin-bottom:14px;gap:8px}.modes button{flex:1;color:var(--muted);border-radius:10px;padding:9px;font-size:14px}
+.modes button[aria-pressed=true]{color:#ffb58e;background:#ffffff17;font-weight:650}
+#visuals{padding-top:0;margin:0;border:none}
+#sample{display:none}
+@media(max-width:740px){#sample{display:block;width:100%;height:auto;max-height:27svh;border-radius:12px;margin:0 0 10px}#visuals{scroll-margin-top:112px}}
+/* Feather each related group into the scene without covering the gaps. */
+.copy,.panel{position:relative;isolation:isolate;text-shadow:0 1px 4px #03132399}
+.forecast,#insights,#period,.copy .note,#visuals p,summary span{width:fit-content;max-width:100%}
+.forecast,#insights,.copy .note,#period,.chartTitle,.legend{
+ position:relative
+}
+:is(.forecast,#insights,.copy .note,#period,.chartTitle,.legend)::before{
+ content:"";position:absolute;inset:-26px -44px;pointer-events:none;z-index:-1;
+ background:rgba(3,18,31,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+ --mist:radial-gradient(ellipse closest-side,#000 36%,#000d 55%,#0005 80%,transparent);
+ -webkit-mask-image:var(--mist);mask-image:var(--mist)
+}
+.forecast::before,#insights::before{inset:-42px -64px}
+#results{isolation:isolate}
+#period::before,.chartTitle::before,.legend::before{background:#03121f30;inset:-14px -28px}
+/* One continuous backdrop tracks the form as details expand. */
+#controls::before{
+ content:"";position:absolute;pointer-events:none;z-index:-1;
+ --x:72px;--y:54px;inset:calc(-1 * var(--y)) calc(-1 * var(--x));
+ background:rgba(3,18,31,.62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+ --rounded:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cfilter id='f' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='17'/%3E%3C/filter%3E%3Crect x='7%25' y='32' width='86%25' height='calc(100%25 - 64px)' rx='80' fill='white' filter='url(%23f)'/%3E%3C/svg%3E");
+ -webkit-mask:var(--rounded) center/100% 100% no-repeat;mask:var(--rounded) center/100% 100% no-repeat
+}
+.track{box-shadow:0 1px 3px #03131f75}
+@media(max-width:740px){
+ #landscape{height:clamp(532px,145vw,610px)}
+ main.wrap{padding-top:16px;width:92%}
+ .copy .distance{font-size:clamp(14px,3.7vw,18px)}
+ .copy h1{font-size:clamp(21px,5.5vw,29px);margin:2px 0 5px}
+ .copy .ref{font-size:clamp(11px,2.85vw,14px)}
+ .copy .big{font-size:clamp(36px,10.8vw,47px);margin-top:2px}
+ .copy .big small{margin:5px 0 0 4px}
+ .copy #insights{font-size:clamp(11px,2.85vw,12px);line-height:1.47;margin:6px 0 10px}
+ #insights>div+div{margin-top:7px}
+ #insights>div+div strong{display:block;font-size:1em}
+ .copy .note{font-size:clamp(10px,2.65vw,12px);max-width:48%;text-wrap:balance}
+ .copy :is(.forecast,#insights,.note)::before{content:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .panel{margin-top:16px}
+ .panel h2{font-size:18px}
+ #controls::before{--x:12vw;--y:46px;background:rgba(3,18,31,.52)}
+}
+</style><!-- OFLTEXT -->
+<body><button id="credit" type="button" aria-haspopup="dialog" aria-controls="modal"><span>이 사이트는 마산중앙고등학교 2026 1학년 프로젝트봉사활동입니다.</span><b>자세히 보기 ›</b></button><div class="hero">
+<div id="landscape" aria-hidden="true"><canvas id="polar"></canvas><canvas id="birds"></canvas></div>
+<main class="wrap"><div class="copy"><div class="forecast"><div class="distance"><span id="distance"></span><span id="behind">년 뒤</span></div><h1><span id="when"></span>년 지구 평균기온</h1><div class="ref">1951~1980년 지구 평균기온 대비</div><div class="big"><span id="temp"></span><small>°C</small></div></div><div id="insights"><div><span id="basis">2025년보다</span> <strong><span id="difference"></span>°C</strong> <span id="direction"></span></div><div>하루 최고 33°C 이상 <strong>연 <span class="days" id="hotDays"></span>일</strong></div>
+<div>등교·출근길 8시 25°C 이상 <strong>연 <span class="days" id="morningDays"></span>일</strong></div>
+<div>퇴근길 18시 30°C 이상 <strong>연 <span class="days" id="eveningDays"></span>일</strong></div>
+<div>잠들 무렵 23시 25°C 이상 <strong>연 <span class="days" id="nightDays"></span>일</strong></div></div><p class="note">마산합포구 주변 · Orange3 연간 일수 예측</p></div>
+<div id="mini" aria-hidden="true"><span id="miniYear"></span>년　<span id="miniTemp"></span>°C</div><form class="panel" id="controls"><div class="flex"><h2>예측 설정</h2><button type="button" id="reset" class="reset" aria-label="초기화" title="초기화"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.4 7"/></svg></button></div>
+
+<div id="primary"></div><details><summary><span>세부 설정</span></summary><div id="extra"><div class="modes"><button type="button" aria-pressed="true" id="settingsTab">예측 조건</button><button type="button" aria-pressed="false" id="graphicTab">배경 효과</button></div><div id="advanced"></div><div id="visuals" hidden><canvas id="sample" width="640" height="390" aria-hidden="true"></canvas><p>예측값에 영향을 주지 않습니다. 0은 기온에 따른 기본 효과입니다.</p></div></div></details>
+</form></main>
+<section class="wrap" id="results"><div class="cap" id="period"></div><div class="flex chartHead"><h2 class="chartTitle">연도별 기온 변화</h2><div class="legend"><span>실제 관측</span><span>기본값</span><span>내 설정</span></div></div>
+<svg id="plot" role="img" aria-label="기온 변화 비교 그래프" tabindex="0"></svg><div id="readout" aria-live="polite"></div>
+</section></div><section class="wrap notes"><div class="explain">
+<article>
+<svg viewBox="0 0 88 88" fill="none" stroke="#91dfe7" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="44" cy="55" r="26" fill="#8de5ec0d"/>
+<path d="M23 40l9 3 4 6-3 5-8-2-6 2m8 6 7-2 8 5-3 6-5 1-1 7m19-46-4 6 5 4 8-1 5 4m-1 6-9-3-6 6 1 6 7 2 2 8 6-3"/>
+<g stroke="#ffab75"><path d="M30 23c-7-6 5-9 0-15M44 19c-7-6 5-9 0-15M58 23c-7-6 5-9 0-15"/><path opacity=".7" d="M10 43a36 36 0 0 1 12-16m44 0a36 36 0 0 1 12 16"/></g>
+</svg>
+<div><h3>지구에 열이 쌓이는 이유</h3><p>석탄과 석유를 태우면 이산화탄소가 공기 중에 쌓입니다. 이산화탄소는 지구에서 우주로 빠져나가는 열의 일부를 흡수해 지표와 바다를 더 따뜻하게 만듭니다.</p></div>
+</article>
+<article>
+<svg viewBox="0 0 88 88" fill="none" stroke="#91dfe7" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<g stroke="#ffab75"><path d="M16 39a17 17 0 1 1 31-13M10 29H4m10-14-5-5m21 0V4m15 11 5-5"/><path opacity=".8" d="M23 31a8 8 0 0 1 12-8"/></g>
+<path fill="#8de5ec0d" d="M24 55a12 12 0 1 1 4-23 19 19 0 0 1 36 4 10 10 0 1 1 4 19Z"/>
+<path d="M27 63l-6 12m20-12-9 18m23-18-6 12m20-12-9 18"/>
+</svg>
+<div><h3>더 잦아지는 폭염과 집중호우</h3><p>평균기온이 오르면 무더운 날이 늘고 폭염도 강해집니다. 따뜻한 공기는 더 많은 수증기를 머금을 수 있어 짧은 시간에 많은 비가 쏟아질 위험도 커집니다.</p></div>
+</article>
+<article><svg viewBox="0 0 88 88" fill="none" stroke="#91dfe7" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 38 31 17l23 21M15 33v21m32-21v21M26 51V39h10v12M5 56q8-8 16 0t16 0 16 0 16 0 14 0M5 70q8-8 16 0t16 0 16 0 16 0 14 0"/><path stroke="#ffab75" d="M68 44V12M58 22l10-10 10 10"/></svg><div><h3>높아진 바다와 해안 침수</h3><p>바닷물이 따뜻해지면 부피가 커지고, 육지의 빙하가 녹으면 바다에 물이 더해집니다. 해수면이 높아지면 같은 규모의 태풍에도 해안 저지대가 침수되기 쉽습니다.</p></div></article>
+<article><svg viewBox="0 0 88 88" fill="none" stroke="#91dfe7" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M44 9Q24 34 24 44a20 20 0 0 0 40 0Q64 34 44 9ZM33 45q0 8 9 10"/><path stroke="#ffab75" d="M8 71h22l6 5 12-6 9 3h23M36 76l-4 7m16-13 6 12"/></svg><div><h3>가뭄에 더 빨리 마르는 땅</h3><p>기온이 오르면 흙과 식물에서 수분이 더 빨리 빠져나갑니다. 비가 오지 않는 기간이 길어지면 농작물에 줄 물이 더 많이 필요해집니다.</p></div></article>
+<article><svg viewBox="0 0 88 88" fill="none" stroke="#91dfe7" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M55 11a20 20 0 1 0 21 24Q52 37 55 11Z" stroke="#ffab75"/><path d="M10 34v41m68-14v14M10 64h68v-6q0-9-10-9H35v15M10 49h16a9 9 0 0 1 9 9H10m58-48v10m-5-5h10"/></svg><div><h3>열대야와 수면</h3><p>밤에도 기온이 높으면 잠들기 어렵고 자다가 깨기 쉽습니다. 무더운 밤이 이어지면 낮 동안 쌓인 피로가 다음 날까지 남을 수 있습니다.</p></div></article>
+<article><svg viewBox="0 0 88 88" fill="none" stroke="#91dfe7" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 78 63 32M31 64C14 64 11 55 10 42q19 1 21 22Zm14-14C28 50 25 41 24 28q19 1 21 22Zm14-14C42 36 39 27 38 14q19 1 21 22Zm-28 28q2 19 22 21Q52 65 31 64Zm14-14q2 19 22 21Q66 51 45 50Zm14-14q2 19 22 21Q80 37 59 36Z"/><path stroke="#ffab75" d="M62 33Q59 12 80 8q-1 22-18 25Z"/></svg><div><h3>식탁까지 이어지는 더위</h3><p>작물에 꽃이 피거나 열매가 자랄 때 심한 더위가 닥치면 수확량이 줄어들 수 있습니다. 여러 산지에서 피해가 겹치면 식품 가격도 오를 수 있습니다.</p></div></article>
+<article><svg viewBox="0 0 88 88" fill="none" stroke="#91dfe7" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 49Q33 19 62 48l17-13v31L62 52Q33 82 7 49Zm18-11q9 11 0 23M38 35l8-11 7 16M9 77q9-6 18 0t18 0 18 0 16 0"/><circle cx="19" cy="48" r="2" fill="#91dfe7"/><g stroke="#ffab75"><circle cx="17" cy="22" r="4"/><circle cx="30" cy="10" r="5"/></g></svg><div><h3>달라지는 물고기의 서식지</h3><p>바닷물 온도가 달라지면 일부 물고기는 알맞은 수온을 찾아 더 먼 바다나 깊은 곳으로 이동합니다. 같은 어장에서도 잡히는 어종과 어획량이 달라질 수 있습니다.</p></div></article>
+<article><svg viewBox="0 0 88 88" fill="none" stroke="#91dfe7" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#ffab75"><circle cx="26" cy="21" r="10"/><path d="M26 4v3M9 21H5m42 0h-4M11 6l4 4m26-4-4 4M11 35l4-4"/></g><path d="M17 42h53l11 26H7Zm27 0v26m-13-26-5 26m31-26 5 26M13 54h62M44 68v12m-16 0h32M55 32l12-12 12 12M67 20V7"/></svg><div><h3>앞으로의 기온을 바꾸는 선택</h3><p>대기에 쌓이는 이산화탄소가 적을수록 추가 온난화를 줄일 수 있습니다. 석탄 발전을 태양광과 풍력으로 바꾸고 건물의 단열을 개선하면 배출량이 줄어듭니다.</p></div></article>
+</div>
+<div class="links"><button class="pill" id="about"><span>i</span>예측 원리</button><button class="pill" id="save">결과 저장 .csv　↓</button></div></section>
+REPORT_HTML
+<script>
+const model=PARAMS,weights=ORANGE_WEIGHTS,obs=SERIES,$=id=>document.getElementById(id),base=model.default_ppm_per_year
+</script></body></html>

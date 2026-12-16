@@ -1,0 +1,13 @@
+CO2_ppm	Nino_OND	Anomaly_C	ForecastYear	InputSource
+c	c	c	c	s
+		class	meta	meta
+399.65	2.48333	1.01	2016	observed
+401.83	0.0	0.92	2017	scenario
+404.01	0.0	0.85	2018	scenario
+406.19	0.0	0.98	2019	scenario
+408.37	0.0	1.01	2020	scenario
+410.55	0.0	0.85	2021	scenario
+412.73	0.0	0.89	2022	scenario
+414.91	0.0	1.17	2023	scenario
+417.09	0.0	1.28	2024	scenario
+419.27	0.0	1.19	2025	scenario

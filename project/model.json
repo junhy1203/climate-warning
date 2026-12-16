@@ -1,0 +1,15 @@
+{
+  "origin": 2025,
+  "co2_ppm": 425.63,
+  "nino_ond": -0.58333,
+  "default_ppm_per_year": 2.638,
+  "intercept": -3.6115326599050928,
+  "CO2": 0.011176585313698703,
+  "Nino_OND": 0.05734138433471166,
+  "co2_min": 336.85,
+  "nino_min": -1.92,
+  "nino_max": 2.4833333333333334,
+  "tested_horizon": 10,
+  "baseline": "1951-1980",
+  "training_co2_max": 422.79
+}

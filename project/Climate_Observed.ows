@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="Climate Warning | Observations" description="NASA GISTEMP v4 (1951–1980 baseline), NOAA global CO2. Predict next year using previous observations only.">
+  <nodes>
+    <node id="0" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="학습 1980–2015" position="(140, 100)" />
+    <node id="1" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="검증 2016–2025" position="(140, 260)" />
+    <node id="2" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="전체 학습 1980–2025" position="(140, 440)" />
+    <node id="3" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="2025 관측값" position="(140, 600)" />
+    <node id="4" name="Linear Regression" qualified_name="Orange.widgets.model.owlinearregression.OWLinearRegression" project_name="Orange3" version="" title="다중 선형회귀" position="(400, 70)" />
+    <node id="5" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="과거 10년 검증" position="(680, 195)" />
+    <node id="7" name="Linear Regression" qualified_name="Orange.widgets.model.owlinearregression.OWLinearRegression" project_name="Orange3" version="" title="전체 자료로 재학습" position="(400, 440)" />
+    <node id="6" name="Predictions" qualified_name="Orange.widgets.evaluate.owpredictions.OWPredictions" project_name="Orange3" version="" title="2026 기온 편차 예측" position="(680, 535)" />
+  </nodes>
+  <links>
+    <link id="0" source_node_id="0" sink_node_id="4" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="1" source_node_id="0" sink_node_id="5" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="2" source_node_id="1" sink_node_id="5" source_channel="Data" sink_channel="Test Data" enabled="true" />
+    <link id="3" source_node_id="4" sink_node_id="5" source_channel="Learner" sink_channel="Learner" enabled="true" />
+    <link id="4" source_node_id="2" sink_node_id="7" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="5" source_node_id="7" sink_node_id="6" source_channel="Model" sink_channel="Predictors" enabled="true" />
+    <link id="6" source_node_id="3" sink_node_id="6" source_channel="Data" sink_channel="Data" enabled="true" />
+  </links>
+  <annotations />
+  <node_properties>
+    <properties node_id="0" format="pickle">gASVtwAAAAAAAAB9lCiMDHJlY2VudF9wYXRoc5RdlIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFsb2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMDW9ic190cmFpbi50YWKUjAZwcmVmaXiUjAdiYXNlZGlylIwHcmVscGF0aJRoCYwFdGl0bGWUjACUjAVzaGVldJRoDowLZmlsZV9mb3JtYXSUTnViYYwGc291cmNllEsAdS4=</properties>
+    <properties node_id="1" format="pickle">gASVtgAAAAAAAAB9lCiMDHJlY2VudF9wYXRoc5RdlIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFsb2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMDG9ic190ZXN0LnRhYpSMBnByZWZpeJSMB2Jhc2VkaXKUjAdyZWxwYXRolGgJjAV0aXRsZZSMAJSMBXNoZWV0lGgOjAtmaWxlX2Zvcm1hdJROdWJhjAZzb3VyY2WUSwB1Lg==</properties>
+    <properties node_id="2" format="pickle">gASVtQAAAAAAAAB9lCiMDHJlY2VudF9wYXRoc5RdlIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFsb2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMC29ic19hbGwudGFilIwGcHJlZml4lIwHYmFzZWRpcpSMB3JlbHBhdGiUaAmMBXRpdGxllIwAlIwFc2hlZXSUaA6MC2ZpbGVfZm9ybWF0lE51YmGMBnNvdXJjZZRLAHUu</properties>
+    <properties node_id="3" format="pickle">gASVtwAAAAAAAAB9lCiMDHJlY2VudF9wYXRoc5RdlIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFsb2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMDW9ic19pbnB1dC50YWKUjAZwcmVmaXiUjAdiYXNlZGlylIwHcmVscGF0aJRoCYwFdGl0bGWUjACUjAVzaGVldJRoDowLZmlsZV9mb3JtYXSUTnViYYwGc291cmNllEsAdS4=</properties>
+    <properties node_id="4" format="pickle">gASVKgAAAAAAAAB9lCiMCHJlZ190eXBllEsAjAxsZWFybmVyX25hbWWUjAZMaW5lYXKUdS4=</properties>
+    <properties node_id="5" format="pickle">gASVJAAAAAAAAAB9lCiMCnJlc2FtcGxpbmeUSwWMC19fdmVyc2lvbl9flEsEdS4=</properties>
+    <properties node_id="7" format="pickle">gASVMQAAAAAAAAB9lCiMCHJlZ190eXBllEsAjAxsZWFybmVyX25hbWWUjA1Gb3JlY2FzdCAyMDI2lHUu</properties>
+    <properties node_id="6" format="pickle">gAR9lC4=</properties>
+  </node_properties>
+  <session_state>
+    <window_groups>
+      <group name="Results" default="true">
+        <window_state node_id="6" />
+      </group>
+    </window_groups>
+  </session_state>
+</scheme>
